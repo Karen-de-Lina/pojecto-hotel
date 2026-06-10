@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes do Hotel — Guia Hotéis Maputo</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Faixa decorativa -->
+  <div class="faixa-mz"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-logo">Guia <em>Hotéis</em> 🇲🇿</div>
+      <div class="navbar-links">
+        <a href="index.html">Início</a>
+        <a href="hoteis.html">Hotéis</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Conteúdo principal -->
+  <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+
+    <!-- Botão voltar -->
+    <a href="hoteis.html" class="btn-voltar">← Voltar aos hotéis</a>
+
+    <!-- Detalhes do hotel -->
+    <div id="hotelDetalhes">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Quartos -->
+<section class="secao-quartos">
+  <h2>Quartos Disponíveis</h2>
+  <div id="listaQuartos"></div>
+</section>
+
+    <!-- Avaliações -->
+    <div id="secaoAvaliacoes" style="display:none;">
+
+      <div class="avaliacoes-header">
+        <h2>Avaliações</h2>
+      </div>
+
+      <!-- Lista de avaliações -->
+      <div id="listaAvaliacoes">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Formulário para deixar avaliação -->
+      <div class="form-avaliacao">
+        <h3>Deixa a tua avaliação</h3>
+
+        <div class="form-grupo">
+          <label>O teu nome</label>
+          <input type="text" id="inputNome" placeholder="Ex: Jaqueline Canaiba" />
+        </div>
+
+        <div class="form-grupo">
+          <label>Nota (1 a 5)</label>
+          <div class="estrelas-selector" id="estrelasSelector">
+            <span data-valor="1">★</span>
+            <span data-valor="2">★</span>
+            <span data-valor="3">★</span>
+            <span data-valor="4">★</span>
+            <span data-valor="5">★</span>
+          </div>
+          <input type="hidden" id="inputNota" value="0" />
+        </div>
+
+        <div class="form-grupo">
+          <label>Comentário</label>
+          <textarea id="inputComentario" rows="4" placeholder="Conta a tua experiência neste hotel..."></textarea>
+        </div>
+
+        <button class="btn btn-primary" id="btnEnviar">Enviar avaliação</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="faixa-mz"></div>
+    <div class="footer-inner">
+      <div class="footer-topo">
+        <div class="footer-marca">
+          <div class="logo">Guia <em>Hotéis</em> 🇲🇿</div>
+          <p>O teu guia de hotéis em Maputo.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="hoteis.html">Hotéis</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>© 2026 Guia Hotéis Maputo.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/hotel.js"></script>
+
+</body>
+</html>

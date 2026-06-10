@@ -1,0 +1,287 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ── Variáveis ── */
+:root {
+  --verde:       #2E7D32;
+  --verde-claro: #4CAF50;
+  --amarelo:     #F9A825;
+  --vermelho:    #C62828;
+  --preto:       #1A1A1A;
+  --branco:      #FFFFFF;
+  --fundo:       #F5F5F0;
+  --cinza:       #757575;
+  --cinza-claro: #EEEEEA;
+  --borda:       #E0E0DA;
+  --sombra:      0 2px 12px rgba(0,0,0,0.08);
+  --radius:      10px;
+  --transicao:   0.25s ease;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  { font-family: 'Poppins', sans-serif; background: var(--fundo); color: var(--preto); font-size: 15px; line-height: 1.6; }
+img   { max-width: 100%; display: block; }
+a     { text-decoration: none; color: inherit; }
+ul    { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ── Tipografia ── */
+h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.2; }
+h2 { font-size: clamp(1.4rem, 3vw, 2rem);   font-weight: 600; line-height: 1.3; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p  { color: var(--cinza); }
+
+/* ── Layout ── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+.section   { padding: 4rem 0; }
+
+.section-titulo          { text-align: center; margin-bottom: 2.5rem; }
+.section-titulo h2       { color: var(--preto); margin-bottom: 0.4rem; }
+.section-titulo h2 span  { color: var(--verde); }
+.section-titulo p        { font-size: 0.9rem; max-width: 480px; margin: 0 auto; }
+
+/* ── Faixa Moçambique ── */
+.faixa-mz {
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--preto)    0%   25%,
+    var(--vermelho) 25%  35%,
+    var(--amarelo)  35%  45%,
+    var(--verde)    45% 100%
+  );
+}
+
+/* ── Navbar ── */
+.navbar { background: var(--preto); position: sticky; top: 0; z-index: 100; }
+.navbar-inner {
+  max-width: 1100px; margin: 0 auto; padding: 0 1.25rem;
+  height: 62px; display: flex; align-items: center; justify-content: space-between;
+}
+.navbar-logo { font-size: 1.15rem; font-weight: 700; color: var(--branco); }
+.navbar-logo em { color: var(--amarelo); font-style: normal; }
+.navbar-links { display: flex; align-items: center; gap: 1.75rem; }
+.navbar-links a { color: rgba(255,255,255,0.7); font-size: 0.88rem; font-weight: 500; transition: color var(--transicao); }
+.navbar-links a:hover, .navbar-links a.ativo { color: var(--amarelo); }
+.navbar-links .btn-admin {
+  background: var(--verde); color: var(--branco);
+  padding: 0.4rem 1rem; border-radius: 6px;
+  font-size: 0.83rem; font-weight: 600;
+  transition: background var(--transicao);
+}
+.navbar-links .btn-admin:hover { background: var(--verde-claro); color: var(--branco); }
+
+/* ── Botões ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.5rem; border-radius: var(--radius);
+  font-weight: 600; font-size: 0.9rem;
+  transition: all var(--transicao); border: none; cursor: pointer;
+}
+.btn-primary  { background: var(--verde);   color: var(--branco); }
+.btn-primary:hover  { background: var(--verde-claro); }
+.btn-amarelo  { background: var(--amarelo); color: var(--preto);  }
+.btn-amarelo:hover  { background: #e4f000; }
+.btn-outline  { background: transparent; border: 2px solid var(--verde); color: var(--verde); }
+.btn-outline:hover  { background: var(--verde); color: var(--branco); }
+
+/* ── Hero ── */
+.hero {
+  background: linear-gradient(135deg, var(--preto) 0%, #1B5E20 100%);
+  padding: 6rem 1.25rem 5rem;
+  text-align: center;
+  color: var(--branco);
+}
+.hero-sub  { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amarelo); margin-bottom: 0.75rem; }
+.hero h1   { color: var(--branco); margin-bottom: 1rem; }
+.hero-desc { color: rgba(255,255,255,0.65); font-size: 0.95rem; margin-bottom: 2rem; }
+.hero .search-bar { margin: 0 auto; }
+
+/* ── Barra de pesquisa ── */
+.search-bar {
+  display: flex; background: var(--branco);
+  border-radius: var(--radius); box-shadow: var(--sombra);
+  overflow: hidden; max-width: 520px; width: 100%;
+  border: 1px solid var(--borda);
+}
+.search-bar input {
+  flex: 1; padding: 0.85rem 1.1rem; border: none; outline: none;
+  font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+  color: var(--preto); background: transparent;
+}
+.search-bar input::placeholder { color: var(--cinza); }
+.search-bar button {
+  background: var(--verde); color: var(--branco);
+  padding: 0.85rem 1.25rem; font-weight: 600; font-size: 0.88rem;
+  transition: background var(--transicao);
+}
+.search-bar button:hover { background: var(--verde-claro); }
+
+/* ── Tags de região ── */
+.tags-regiao { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+.tag {
+  background: var(--branco); border: 1px solid var(--borda);
+  color: var(--preto); font-size: 0.82rem; font-weight: 500;
+  padding: 0.35rem 0.9rem; border-radius: 20px;
+  cursor: pointer; transition: all var(--transicao);
+}
+.tag:hover, .tag.ativo { background: var(--verde); border-color: var(--verde); color: var(--branco); }
+
+/* ── Secção destaque (fundo cinza) ── */
+.secao-destaque { background: var(--cinza-claro); }
+.ver-todos { text-align: center; margin-top: 2.5rem; }
+
+/* ── Grid de hotéis ── */
+.hoteis-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+
+/* ── Card de hotel ── */
+.hotel-card {
+  background: var(--branco); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--sombra);
+  border: 1px solid var(--borda);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+  cursor: pointer;
+}
+.hotel-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+.hotel-card-img { height: 200px; overflow: hidden; background: var(--cinza-claro); position: relative; }
+.hotel-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.hotel-card:hover .hotel-card-img img { transform: scale(1.05); }
+.hotel-card-badge {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--amarelo); color: var(--preto);
+  font-size: 0.7rem; font-weight: 700;
+  padding: 0.25rem 0.6rem; border-radius: 20px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.hotel-card-body   { padding: 1.1rem 1.25rem 1.3rem; }
+.hotel-card-regiao { font-size: 0.75rem; font-weight: 600; color: var(--verde); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
+.hotel-card-body h3 { font-size: 1rem; color: var(--preto); margin-bottom: 0.4rem; }
+.hotel-card-body p  { font-size: 0.83rem; margin-bottom: 0.9rem; display: -webkit-box; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hotel-card-rodape  { display: flex; align-items: center; justify-content: space-between; }
+.estrelas   { color: var(--amarelo); font-size: 0.85rem; letter-spacing: 1px; }
+.hotel-preco { font-size: 0.95rem; font-weight: 700; color: var(--preto); }
+.hotel-preco small { font-size: 0.72rem; font-weight: 400; color: var(--cinza); }
+
+/* ── Benefícios ── */
+.beneficios-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+.beneficio-card  { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--radius); padding: 1.75rem 1.5rem; text-align: center; box-shadow: var(--sombra); }
+.beneficio-icone { font-size: 2rem; margin-bottom: 0.75rem; }
+.beneficio-card h3 { margin-bottom: 0.5rem; font-size: 1rem; }
+.beneficio-card p  { font-size: 0.85rem; }
+
+/* ── Spinner ── */
+.spinner { display: flex; justify-content: center; padding: 3rem; }
+.spinner::after { content: ''; width: 36px; height: 36px; border: 3px solid var(--cinza-claro); border-top-color: var(--verde); border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Vazio / Sem dados ── */
+.vazio    { text-align: center; padding: 3rem; color: var(--cinza); }
+.vazio .icone { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.sem-dados { color: var(--cinza); font-size: 0.85rem; padding: 1rem 0; }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  background: var(--preto); color: var(--branco);
+  padding: 0.85rem 1.25rem; border-radius: var(--radius);
+  font-size: 0.88rem; font-weight: 500; z-index: 9999;
+  border-left: 3px solid var(--verde);
+  opacity: 0; transform: translateY(20px);
+  transition: all 0.3s ease; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.erro { border-left-color: var(--vermelho); }
+
+/* ── Avaliações ── */
+.avaliacao-card { background: var(--branco); border: 1px solid var(--borda); border-left: 3px solid var(--verde); border-radius: var(--radius); padding: 1.1rem 1.25rem; margin-bottom: 0.9rem; }
+.avaliacao-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.avaliacao-autor { font-weight: 600; font-size: 0.9rem; color: var(--preto); }
+.avaliacao-nota  { color: var(--amarelo); font-size: 0.85rem; font-weight: 600; }
+.avaliacao-texto { font-size: 0.85rem; color: var(--cinza); }
+
+/* ── Página de detalhes do hotel ── */
+.btn-voltar { display: inline-block; color: var(--verde); font-size: 0.88rem; font-weight: 500; margin-bottom: 1.5rem; transition: color var(--transicao); }
+.btn-voltar:hover { color: var(--verde-claro); }
+
+.hotel-detalhe { background: var(--branco); border-radius: var(--radius); overflow: hidden; box-shadow: var(--sombra); border: 1px solid var(--borda); margin-bottom: 2.5rem; }
+.hotel-detalhe-img { height: 380px; overflow: hidden; background: var(--cinza-claro); }
+.hotel-detalhe-img img { width: 100%; height: 100%; object-fit: cover; }
+.hotel-detalhe-info { padding: 2rem; }
+.hotel-detalhe-regiao { font-size: 0.78rem; font-weight: 600; color: var(--verde); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.4rem; }
+.hotel-detalhe-info h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 0.75rem; }
+.hotel-detalhe-estrelas { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; }
+.hotel-detalhe-estrelas .estrelas { color: var(--amarelo); font-size: 1.1rem; }
+.estrelas-texto { font-size: 0.85rem; color: var(--cinza); }
+.hotel-detalhe-descricao { font-size: 0.95rem; color: var(--cinza); line-height: 1.7; margin-bottom: 1.5rem; }
+.hotel-detalhe-meta { display: flex; flex-direction: column; gap: 0.6rem; }
+.meta-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--preto); }
+.meta-icone { font-size: 1rem; }
+
+/* ── Avaliações header ── */
+.avaliacoes-header { margin-bottom: 1.25rem; }
+.avaliacoes-header h2 { font-size: 1.3rem; }
+
+/* ── Formulário de avaliação ── */
+.form-avaliacao { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--radius); padding: 1.75rem; margin-top: 2rem; box-shadow: var(--sombra); }
+.form-avaliacao h3 { font-size: 1.05rem; margin-bottom: 1.25rem; color: var(--preto); }
+.form-grupo { margin-bottom: 1.1rem; }
+.form-grupo label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--preto); margin-bottom: 0.4rem; }
+.form-grupo input,
+.form-grupo textarea { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--borda); border-radius: var(--radius); font-family: 'Poppins', sans-serif; font-size: 0.88rem; color: var(--preto); background: var(--fundo); outline: none; transition: border-color var(--transicao); resize: vertical; }
+.form-grupo input:focus,
+.form-grupo textarea:focus { border-color: var(--verde); background: var(--branco); }
+
+/* ── Selector de estrelas ── */
+.estrelas-selector { display: flex; gap: 0.35rem; margin-bottom: 0.25rem; cursor: pointer; }
+.estrelas-selector span { font-size: 1.75rem; color: var(--cinza-claro); transition: color var(--transicao); }
+.estrelas-selector span.ativo,
+.estrelas-selector span.hover { color: var(--amarelo); }
+
+@media (max-width: 768px) {
+  .hotel-detalhe-img { height: 240px; }
+  .hotel-detalhe-info { padding: 1.25rem; }
+}
+
+/* ── Footer ── */
+.footer { background: var(--preto); color: rgba(255,255,255,0.55); padding: 2.5rem 1.25rem 1.5rem; margin-top: 4rem; }
+.footer-inner  { max-width: 1100px; margin: 0 auto; }
+.footer-topo   { display: flex; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.footer-marca .logo { font-size: 1.1rem; font-weight: 700; color: var(--branco); margin-bottom: 0.5rem; }
+.footer-marca .logo em { color: var(--amarelo); font-style: normal; }
+.footer-marca p { font-size: 0.82rem; color: rgba(255,255,255,0.45); max-width: 240px; }
+.footer-links h4 { color: var(--branco); font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.9rem; }
+.footer-links li { margin-bottom: 0.45rem; }
+.footer-links a  { font-size: 0.83rem; color: rgba(255,255,255,0.5); transition: color var(--transicao); }
+.footer-links a:hover { color: var(--amarelo); }
+.footer-base { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.25rem; font-size: 0.78rem; text-align: center; }
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .hoteis-grid    { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .footer-topo    { flex-direction: column; }
+  .hero           { padding: 4rem 1rem 3.5rem; }
+  .beneficios-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .container    { padding: 0 1rem; }
+  .section      { padding: 2.5rem 0; }
+  .hoteis-grid  { grid-template-columns: 1fr; }
+  .search-bar   { flex-direction: column; }
+  .search-bar button { border-radius: 0 0 var(--radius) var(--radius); width: 100%; }
+}
+
+.quarto-fotos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.quarto-fotos img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}

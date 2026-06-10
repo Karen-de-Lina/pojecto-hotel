@@ -1,0 +1,48 @@
+.pagina-header {
+  background: linear-gradient(135deg, var(--preto) 0%, #305e1b 100%);
+  padding: 4rem 1.25rem 3rem;
+  text-align: center;
+  color: var(--branco);
+}
+
+.pagina-header h1 {
+  color: var(--branco);
+  margin-bottom: 0.5rem;
+}
+
+.pagina-header h1 span {
+  color: var(--amarelo);
+}
+
+.pagina-header p {
+  color: rgba(255, 255, 255, 0.704);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.pagina-header .search-bar {
+  margin: 0 auto;
+}
+
+/* ── Filtros ── */
+.filtros {
+  margin-bottom: 1.75rem;
+}
+
+.filtro-titulo {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cinza);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Info de resultado ── */
+.resultado-info {
+  font-size: 0.85rem;
+  color: var(--cinza);
+  margin-bottom: 1.25rem;
+  font-weight: 500;
+}

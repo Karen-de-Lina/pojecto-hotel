@@ -1,0 +1,230 @@
+/* ── Variáveis (Copiadas do style.css para garantir consistência) ── */
+:root {
+  --verde:       #2E7D32;
+  --verde-claro: #4CAF50;
+  --amarelo:     #F9A825;
+  --vermelho:    #C62828;
+  --preto:       #1A1A1A;
+  --branco:      #FFFFFF;
+  --fundo:       #F5F5F0;
+  --cinza:       #757575;
+  --cinza-claro: #EEEEEA;
+  --borda:       #E0E0DA;
+  --sombra:      0 2px 12px rgba(0,0,0,0.08);
+  --radius:      10px;
+  --transicao:   0.25s ease;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--fundo);
+  margin: 0;
+  color: var(--preto);
+}
+
+/* ── Login ── */
+#loginSection {
+  display: none; /* Controlado pelo JS */
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--preto) 0%, #1B5E20 100%);
+}
+
+.login-box {
+  background: var(--branco);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--sombra);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-box h2 {
+  text-align: center;
+  color: var(--verde);
+  margin-bottom: 0.5rem;
+}
+
+/* ── Cabeçalho Admin ── */
+header {
+  background: var(--preto);
+  color: var(--branco);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+/* ── Navegação ── */
+nav {
+  background: var(--branco);
+  border-bottom: 1px solid var(--borda);
+  display: flex;
+  padding: 0 2rem;
+}
+
+nav button {
+  padding: 1rem 1.5rem;
+  border: none;
+  background: none;
+  font-weight: 600;
+  color: var(--cinza);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all var(--transicao);
+}
+
+nav button:hover {
+  color: var(--preto);
+}
+
+nav button.active {
+  color: var(--verde);
+  border-bottom-color: var(--verde);
+}
+
+/* ── Painel e Conteúdo ── */
+#adminPanel {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--preto);
+}
+
+/* ── Formulários ── */
+.add-form {
+  background: var(--branco);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--borda);
+  margin-bottom: 2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+/* ── Tabelas ── */
+.table-container {
+  background: var(--branco);
+  border-radius: var(--radius);
+  border: 1px solid var(--borda);
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+}
+
+th {
+  background: var(--cinza-claro);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--cinza);
+}
+
+/* ── Botões ── */
+.btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-size: 0.85rem;
+}
+
+.btn-primary { background: var(--verde); color: var(--branco); width: 100%; }
+.btn-success { background: var(--verde); color: var(--branco); }
+.btn-warning { background: var(--amarelo); color: var(--preto); }
+.btn-del { background: var(--vermelho); color: var(--branco); }
+.btn-edit { background: var(--verde-claro); color: var(--branco); }
+.btn-sm { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+
+#btnSair {
+  background: var(--vermelho);
+  color: var(--branco);
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* ── Mensagens ── */
+.msg {
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  min-height: 1.2rem;
+}
+
+/* ── Avaliações ── */
+.avaliacao-card {
+  background: var(--branco);
+  padding: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--borda);
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--amarelo);
+}
+
+.avaliacao-topo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.avaliacao-acoes {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Hotéis — Painel Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- SECÇÃO DE LOGIN -->
+<div id="loginSection" style="display: none;">
+  <div class="login-box">
+    <h2>Guia Hotéis MZ</h2>
+    <h3 style="text-align:center; margin-bottom:20px; color:#555;">Painel Admin</h3>
+    <div id="loginMsg" class="msg"></div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="admin@hotel.com">
+    </div>
+    <div class="form-group">
+      <label>Palavra-passe</label>
+      <input type="password" id="loginPassword" placeholder="password">
+    </div>
+    <button class="btn btn-primary" onclick="fazerLogin()">Entrar</button>
+  </div>
+</div>
+
+<!-- CABEÇALHO DO PAINEL -->
+<header style="display:none" id="headerAdmin">
+  <h1>Guia Hotéis MZ — Painel Admin</h1>
+  <button id="btnSair" onclick="sair()">Sair</button>
+</header>
+
+<!-- NAVEGAÇÃO DO PAINEL -->
+<nav style="display:none" id="navAdmin">
+  <button class="active" onclick="mudarTab('hoteis', this)">Hotéis</button>
+  <button onclick="mudarTab('quartos', this)"> Quartos</button>
+  <button onclick="mudarTab('avaliacoes', this)"> Avaliações</button>
+  <button onclick="mudarTab('regioes', this)">Regiões</button>
+</nav>
+
+<!-- CONTEÚDO DO PAINEL -->
+<div id="adminPanel" style="display:none">
+
+  <!-- TAB HOTÉIS -->
+  <div id="tab-hoteis" class="tab-content active">
+    <div class="section-title">Gestão de Hotéis</div>
+    <div id="msgHotel" class="msg"></div>
+
+    <div class="add-form">
+      <h3 id="formTituloH">Adicionar Hotel</h3>
+      <input type="hidden" id="hotelId">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome *</label>
+          <input type="text" id="hotelNome" placeholder="Nome do hotel">
+        </div>
+        <div class="form-group">
+          <label>Região *</label>
+          <select id="hotelRegiao">
+            <option value="">-- Selecciona --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Estrelas</label>
+          <select id="hotelEstrelas">
+            <option value="">-- Selecciona --</option>
+            <option value="1">1 ★</option>
+            <option value="2">2 ★★</option>
+            <option value="3">3 ★★★</option>
+            <option value="4">4 ★★★★</option>
+            <option value="5">5 ★★★★★</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preço por noite (MT)</label>
+          <input type="number" id="hotelPreco" placeholder="Ex: 4000" min="0">
+        </div>
+        <div class="form-group">
+          <label>Endereço</label>
+          <input type="text" id="hotelMorada" placeholder="Av. Julius Nyerere...">
+        </div>
+        <div class="form-group">
+          <label>Telefone</label>
+          <input type="text" id="hotelTelefone" placeholder="+258 21 000 000">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="hotelEmail" placeholder="hotel@exemplo.com">
+        </div>
+        <div class="form-group">
+          <label>URL da Foto Principal</label>
+          <input type="text" id="hotelFoto" placeholder="https://exemplo.com/foto.jpg">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Descrição</label>
+        <textarea id="hotelDescricao" placeholder="Descreve o hotel..."></textarea>
+      </div>
+      <div style="display:flex; gap:10px; margin-top:10px">
+        <button class="btn btn-success" onclick="salvarHotel()">Guardar</button>
+        <button class="btn btn-warning" onclick="limparFormHotel()">Limpar</button>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Região</th>
+            <th>Estrelas</th>
+            <th>Preço por noite</th>
+            <th>Acções</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaHoteis">
+          <tr><td colspan="5" style="text-align:center; padding:20px;">A carregar...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB QUARTOS -->
+  <div id="tab-quartos" class="tab-content">
+    <div class="section-title">Gestão de Quartos</div>
+    <div id="msgQuarto" class="msg"></div>
+
+    <div class="add-form">
+      <h3 id="formTituloQ">Adicionar Quarto</h3>
+      <input type="hidden" id="quartoId">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Hotel *</label>
+          <select id="quartoHotel">
+            <option value="">-- Selecciona o hotel --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nome do Quarto *</label>
+          <input type="text" id="quartoNome" placeholder="Ex: Suite Presidencial">
+        </div>
+        <div class="form-group">
+          <label>Preço por noite (MT) *</label>
+          <input type="number" id="quartoPreco" placeholder="Ex: 8500" min="0">
+        </div>
+        <div class="form-group">
+          <label>Número de pessoas</label>
+          <input type="number" id="quartoNrPessoas" placeholder="Ex: 2" min="1">
+        </div>
+        <div class="form-group">
+          <label>URL da Foto</label>
+          <input type="text" id="quartoFoto" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>URL da Foto 2</label>
+          <input type="text" id="quartoFoto2" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>URL da Foto 3</label>
+          <input type="text" id="quartoFoto3" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>URL da Foto 4</label>
+          <input type="text" id="quartoFoto4" placeholder="https://...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Descrição</label>
+        <textarea id="quartoDescricao" placeholder="Descreve o quarto..."></textarea>
+      </div>
+      <div style="display:flex; gap:10px; margin-top:10px">
+        <button class="btn btn-success" onclick="salvarQuarto()">Guardar</button>
+        <button class="btn btn-warning" onclick="limparFormQuarto()">Limpar</button>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Hotel</th>
+            <th>Nome</th>
+            <th>Preço por noite</th>
+            <th>Pessoas</th>
+            <th>Acções</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaQuartos">
+          <tr><td colspan="5" style="text-align:center; padding:20px;">A carregar...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB AVALIAÇÕES -->
+  <div id="tab-avaliacoes" class="tab-content">
+    <div class="section-title">Avaliações Pendentes</div>
+    <div id="tabelaAvaliacoes">
+      <p style="text-align:center; padding:20px;">A carregar...</p>
+    </div>
+  </div>
+
+  <!-- TAB REGIÕES -->
+  <div id="tab-regioes" class="tab-content">
+    <div class="section-title">Gestão de Regiões</div>
+    <div id="msgRegiao" class="msg"></div>
+
+    <div class="add-form">
+      <h3>Adicionar Região</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome *</label>
+          <input type="text" id="regiaoNome" placeholder="Ex: Sommerschield">
+        </div>
+        <div class="form-group">
+          <label>Cidade</label>
+          <input type="text" id="regiaoCidade" placeholder="Ex: Maputo">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Descrição</label>
+        <textarea id="regiaoDescricao" placeholder="Descreve a região..."></textarea>
+      </div>
+      <div style="margin-top:10px">
+        <button class="btn btn-success" onclick="salvarRegiao()">Guardar</button>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Cidade</th>
+            <th>Acções</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaRegioes">
+          <tr><td colspan="3" style="text-align:center; padding:20px;">A carregar...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
