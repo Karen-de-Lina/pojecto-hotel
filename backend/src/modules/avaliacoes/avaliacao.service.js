@@ -1,38 +1,35 @@
 const db = require('../../config/db');
 
-function listarPorHotel(hotel_id, callback) {
-  db.query(
+async function listarPorHotel(hotel_id) {
+  const [rows] = await db.promise().query(
     'SELECT * FROM avaliacoes WHERE hotel_id = ? AND aprovado = TRUE ORDER BY criado_em DESC',
-    [hotel_id],
-    callback
+    [hotel_id]
   );
+  return rows;
 }
 
-function todasPendentes(callback) {
-  db.query(
-    'SELECT a.*, h.nome AS hotel_nome FROM avaliacoes a JOIN hoteis h ON a.hotel_id = h.id WHERE a.aprovado = FALSE ORDER BY a.criado_em DESC',
-    callback
+async function todasPendentes() {
+  const [rows] = await db.promise().query(
+    'SELECT a.*, h.nome AS hotel_nome FROM avaliacoes a JOIN hoteis h ON a.hotel_id = h.id WHERE a.aprovado = FALSE ORDER BY a.criado_em DESC'
   );
+  return rows;
 }
 
-function criar(dados, callback) {
+async function criar(dados) {
   const { hotel_id, nome, nota, comentario } = dados;
-  db.query(
+  const [resultado] = await db.promise().query(
     'INSERT INTO avaliacoes (hotel_id, nome, nota, comentario) VALUES (?, ?, ?, ?)',
-    [hotel_id, nome, nota, comentario],
-    (erro, resultado) => {
-      if (erro) return callback(erro);
-      callback(null, { id: resultado.insertId, mensagem: 'Avaliação submetida, aguarda aprovação' });
-    }
+    [hotel_id, nome, nota, comentario]
   );
+  return { id: resultado.insertId, mensagem: 'Avaliação submetida, aguarda aprovação' };
 }
 
-function aprovar(id, callback) {
-  db.query('UPDATE avaliacoes SET aprovado = TRUE WHERE id = ?', [id], callback);
+async function aprovar(id) {
+  await db.promise().query('UPDATE avaliacoes SET aprovado = TRUE WHERE id = ?', [id]);
 }
 
-function eliminar(id, callback) {
-  db.query('DELETE FROM avaliacoes WHERE id = ?', [id], callback);
+async function eliminar(id) {
+  await db.promise().query('DELETE FROM avaliacoes WHERE id = ?', [id]);
 }
 
 module.exports = { listarPorHotel, todasPendentes, criar, aprovar, eliminar };

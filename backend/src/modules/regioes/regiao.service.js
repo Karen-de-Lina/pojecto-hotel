@@ -1,39 +1,34 @@
 const db = require('../../config/db');
 
-function listarTodas(callback) {
-  db.query('SELECT * FROM regioes ORDER BY nome', callback);
+async function listarTodas() {
+  const [rows] = await db.promise().query('SELECT * FROM regioes ORDER BY nome');
+  return rows;
 }
 
-function buscarPorId(id, callback) {
-  db.query('SELECT * FROM regioes WHERE id = ?', [id], (erro, resultado) => {
-    if (erro) return callback(erro);
-    callback(null, resultado[0]);
-  });
+async function buscarPorId(id) {
+  const [rows] = await db.promise().query('SELECT * FROM regioes WHERE id = ?', [id]);
+  return rows[0];
 }
 
-function criar(dados, callback) {
+async function criar(dados) {
   const { nome, descricao, cidade } = dados;
-  db.query(
+  const [resultado] = await db.promise().query(
     'INSERT INTO regioes (nome, descricao, cidade) VALUES (?, ?, ?)',
-    [nome, descricao, cidade],
-    (erro, resultado) => {
-      if (erro) return callback(erro);
-      callback(null, { id: resultado.insertId, nome });
-    }
+    [nome, descricao, cidade]
   );
+  return { id: resultado.insertId, nome };
 }
 
-function atualizar(id, dados, callback) {
+async function atualizar(id, dados) {
   const { nome, descricao, cidade } = dados;
-  db.query(
+  await db.promise().query(
     'UPDATE regioes SET nome = ?, descricao = ?, cidade = ? WHERE id = ?',
-    [nome, descricao, cidade, id],
-    callback
+    [nome, descricao, cidade, id]
   );
 }
 
-function eliminar(id, callback) {
-  db.query('DELETE FROM regioes WHERE id = ?', [id], callback);
+async function eliminar(id) {
+  await db.promise().query('DELETE FROM regioes WHERE id = ?', [id]);
 }
 
 module.exports = { listarTodas, buscarPorId, criar, atualizar, eliminar };

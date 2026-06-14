@@ -9,17 +9,24 @@ CREATE TABLE regioes (
 );
 
 CREATE TABLE hoteis (
-  id        INT AUTO_INCREMENT PRIMARY KEY,
-  regiao_id INT NOT NULL,
-  nome      VARCHAR(150) NOT NULL,
-  descricao TEXT,
-  endereco  VARCHAR(255),
-  telefone  VARCHAR(30),
-  email     VARCHAR(100),
-  estrelas  TINYINT DEFAULT 3,
-  preco_noite DECIMAL(10,2),
-  ativo     BOOLEAN DEFAULT TRUE,
-  criado_em TIMESTAMP DEFAULT NOW(),
+  id              INT AUTO_INCREMENT PRIMARY KEY,
+  regiao_id       INT NOT NULL,
+  nome            VARCHAR(150) NOT NULL,
+  descricao       TEXT,
+  endereco        VARCHAR(255),
+  telefone        VARCHAR(30),
+  email           VARCHAR(100),
+  estrelas        TINYINT DEFAULT 3,
+  preco_noite     DECIMAL(10,2),
+  foto_principal  VARCHAR(500),
+  foto_url_2      VARCHAR(500),
+  foto_url_3      VARCHAR(500),
+  wifi_gratuito   BOOLEAN DEFAULT FALSE,
+  estacionamento  BOOLEAN DEFAULT FALSE,
+  lavandaria      BOOLEAN DEFAULT FALSE,
+  servico_quarto  BOOLEAN DEFAULT FALSE,
+  ativo           BOOLEAN DEFAULT TRUE,
+  criado_em       TIMESTAMP DEFAULT NOW(),
   FOREIGN KEY (regiao_id) REFERENCES regioes(id)
 );
 
@@ -48,12 +55,77 @@ CREATE TABLE avaliacoes (
   FOREIGN KEY (hotel_id) REFERENCES hoteis(id)
 );
 
-CREATE TABLE fotos (
+CREATE TABLE restaurante (
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  hotel_id      INT NOT NULL,
+  nome          VARCHAR(150),
+  descricao     TEXT,
+  hora_abertura TIME,
+  hora_fecho    TIME,
+  foto_url_1    VARCHAR(500),
+  foto_url_2    VARCHAR(500),
+  foto_url_3    VARCHAR(500),
+  foto_prato_1  VARCHAR(500),
+  foto_prato_2  VARCHAR(500),
+  foto_prato_3  VARCHAR(500),
+  FOREIGN KEY (hotel_id) REFERENCES hoteis(id)
+);
+
+CREATE TABLE bar (
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  hotel_id      INT NOT NULL,
+  nome          VARCHAR(150),
+  descricao     TEXT,
+  hora_abertura TIME,
+  hora_fecho    TIME,
+  foto_url_1    VARCHAR(500),
+  foto_url_2    VARCHAR(500),
+  foto_url_3    VARCHAR(500),
+  foto_bebida_1 VARCHAR(500),
+  foto_bebida_2 VARCHAR(500),
+  foto_bebida_3 VARCHAR(500),
+  FOREIGN KEY (hotel_id) REFERENCES hoteis(id)
+);
+
+CREATE TABLE piscina (
   id        INT AUTO_INCREMENT PRIMARY KEY,
   hotel_id  INT NOT NULL,
-  url       VARCHAR(500) NOT NULL,
-  legenda   VARCHAR(150),
-  principal BOOLEAN DEFAULT FALSE,
+  descricao TEXT,
+  foto_url_1 VARCHAR(500),
+  foto_url_2 VARCHAR(500),
+  foto_url_3 VARCHAR(500),
+  FOREIGN KEY (hotel_id) REFERENCES hoteis(id)
+);
+
+CREATE TABLE ginasio (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  hotel_id   INT NOT NULL,
+  descricao  TEXT,
+  foto_url_1 VARCHAR(500),
+  foto_url_2 VARCHAR(500),
+  foto_url_3 VARCHAR(500),
+  FOREIGN KEY (hotel_id) REFERENCES hoteis(id)
+);
+
+CREATE TABLE spa (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  hotel_id   INT NOT NULL,
+  descricao  TEXT,
+  foto_url_1 VARCHAR(500),
+  foto_url_2 VARCHAR(500),
+  foto_url_3 VARCHAR(500),
+  FOREIGN KEY (hotel_id) REFERENCES hoteis(id)
+);
+
+CREATE TABLE sala_conferencias (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  hotel_id   INT NOT NULL,
+  nome       VARCHAR(150),
+  descricao  TEXT,
+  lotacao    INT,
+  foto_url_1 VARCHAR(500),
+  foto_url_2 VARCHAR(500),
+  foto_url_3 VARCHAR(500),
   FOREIGN KEY (hotel_id) REFERENCES hoteis(id)
 );
 

@@ -1,6 +1,6 @@
 const db = require('../../config/db');
 
-function listarTodos(filtros, callback) {
+async function listarTodos(filtros) {
   let sql = `
     SELECT h.*, r.nome AS regiao_nome, r.cidade
     FROM hoteis h
@@ -23,54 +23,58 @@ function listarTodos(filtros, callback) {
   }
 
   sql += ' ORDER BY h.estrelas DESC, h.nome';
-  db.query(sql, valores, callback);
+  const [rows] = await db.promise().query(sql, valores);
+  return rows;
 }
 
-function buscarPorId(id, callback) {
-  const sql = `
+async function buscarPorId(id) {
+  const [rows] = await db.promise().query(`
     SELECT h.*, r.nome AS regiao_nome, r.cidade
     FROM hoteis h
     LEFT JOIN regioes r ON h.regiao_id = r.id
     WHERE h.id = ? AND h.ativo = TRUE
-  `;
-  db.query(sql, [id], (erro, resultado) => {
-    if (erro) return callback(erro);
-    callback(null, resultado[0]);
-  });
+  `, [id]);
+  return rows[0];
 }
 
-function criar(dados, callback) {
-  const { regiao_id, nome, descricao, endereco, telefone, email, estrelas, preco_noite, foto_principal } = dados;
-  db.query(
-    'INSERT INTO hoteis (regiao_id, nome, descricao, endereco, telefone, email, estrelas, preco_noite, foto_principal) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-    [regiao_id, nome, descricao, endereco, telefone, email, estrelas, preco_noite, foto_principal],
-    (erro, resultado) => {
-      if (erro) {
-        console.error('Erro ao criar hotel:', erro);
-        return callback(erro);
-      }
-      callback(null, { id: resultado.insertId, nome });
-    }
+async function criar(dados) {
+  const {
+    regiao_id, nome, descricao, endereco, telefone, email,
+    estrelas, preco_noite, foto_principal, foto_url_2, foto_url_3,
+    wifi_gratuito, estacionamento, lavandaria, servico_quarto
+  } = dados;
+
+  const [resultado] = await db.promise().query(
+    `INSERT INTO hoteis 
+      (regiao_id, nome, descricao, endereco, telefone, email, estrelas, preco_noite,
+       foto_principal, foto_url_2, foto_url_3, wifi_gratuito, estacionamento, lavandaria, servico_quarto)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [regiao_id, nome, descricao, endereco, telefone, email, estrelas, preco_noite,
+     foto_principal, foto_url_2, foto_url_3, wifi_gratuito, estacionamento, lavandaria, servico_quarto]
+  );
+  return { id: resultado.insertId, nome };
+}
+
+async function atualizar(id, dados) {
+  const {
+    regiao_id, nome, descricao, endereco, telefone, email,
+    estrelas, preco_noite, foto_principal, foto_url_2, foto_url_3,
+    wifi_gratuito, estacionamento, lavandaria, servico_quarto
+  } = dados;
+
+  await db.promise().query(
+    `UPDATE hoteis SET
+      regiao_id=?, nome=?, descricao=?, endereco=?, telefone=?, email=?,
+      estrelas=?, preco_noite=?, foto_principal=?, foto_url_2=?, foto_url_3=?,
+      wifi_gratuito=?, estacionamento=?, lavandaria=?, servico_quarto=?
+     WHERE id=?`,
+    [regiao_id, nome, descricao, endereco, telefone, email, estrelas, preco_noite,
+     foto_principal, foto_url_2, foto_url_3, wifi_gratuito, estacionamento, lavandaria, servico_quarto, id]
   );
 }
 
-function atualizar(id, dados, callback) {
-  const { regiao_id, nome, descricao, endereco, telefone, email, estrelas, preco_noite, foto_principal } = dados;
-  db.query(
-    'UPDATE hoteis SET regiao_id=?, nome=?, descricao=?, endereco=?, telefone=?, email=?, estrelas=?, preco_noite=?, foto_principal=? WHERE id=?',
-    [regiao_id, nome, descricao, endereco, telefone, email, estrelas, preco_noite, foto_principal, id],
-    (erro, resultado) => {
-      if (erro) {
-        console.error('Erro ao atualizar hotel:', erro);
-        return callback(erro);
-      }
-      callback(null, resultado);
-    }
-  );
-}
-
-function eliminar(id, callback) {
-  db.query('UPDATE hoteis SET ativo = FALSE WHERE id = ?', [id], callback);
+async function eliminar(id) {
+  await db.promise().query('UPDATE hoteis SET ativo = FALSE WHERE id = ?', [id]);
 }
 
 module.exports = { listarTodos, buscarPorId, criar, atualizar, eliminar };

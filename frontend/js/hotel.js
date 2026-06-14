@@ -1,19 +1,22 @@
 const API = 'http://localhost:3000';
 
-// Obter o ID do hotel da URL
 const params  = new URLSearchParams(window.location.search);
 const hotelId = params.get('id');
 
-// Se não tiver ID, voltar à lista
 if (!hotelId) {
   window.location.href = 'hoteis.html';
 }
 
-// Iniciar 
 document.addEventListener('DOMContentLoaded', () => {
   carregarHotel();
   carregarQuartos();
   carregarAvaliacoes();
+  carregarRestaurante();
+  carregarBar();
+  carregarPiscina();
+  carregarGinasio();
+  carregarSpa();
+  carregarSala();
   iniciarEstrelasSelector();
 
   const btnEnviar = document.getElementById('btnEnviar');
@@ -22,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-//  Carregar detalhes do hotel 
+// Carregar detalhes do hotel
 async function carregarHotel() {
   const container = document.getElementById('hotelDetalhes');
   if (!container) return;
@@ -32,10 +35,26 @@ async function carregarHotel() {
 
     const estrelas = '★'.repeat(hotel.estrelas || 0) + '☆'.repeat(5 - (hotel.estrelas || 0));
 
+    // Fotos principais
+    const fotos = [hotel.foto_principal, hotel.foto_url_2, hotel.foto_url_3].filter(f => f);
+    const galeriaHtml = fotos.map(f => `
+      <img src="${f}" alt="${hotel.nome}" onerror="this.style.display='none'" />
+    `).join('');
+
+    // Serviços
+    const servicos = [];
+    if (hotel.wifi_gratuito)  servicos.push('📶 Wi-Fi Gratuito');
+    if (hotel.estacionamento) servicos.push('🅿️ Estacionamento');
+    if (hotel.lavandaria)     servicos.push('👕 Lavandaria');
+    if (hotel.servico_quarto) servicos.push('🛎️ Serviço de Quarto');
+
+    const servicosHtml = servicos.length
+      ? servicos.map(s => `<div class="servico-item">${s}</div>`).join('')
+      : '<p class="sem-dados">Sem serviços registados.</p>';
+
     container.innerHTML = `
       <div class="hotel-detalhe">
 
-        <!-- Foto -->
         <div class="hotel-detalhe-img">
           <img
             src="${hotel.foto_principal || 'https://via.placeholder.com/900x400?text=Hotel'}"
@@ -44,7 +63,6 @@ async function carregarHotel() {
           />
         </div>
 
-        <!-- Informação -->
         <div class="hotel-detalhe-info">
           <div class="hotel-detalhe-regiao">${hotel.regiao_nome || 'Maputo'}</div>
           <h1>${hotel.nome}</h1>
@@ -83,21 +101,26 @@ async function carregarHotel() {
       </div>
     `;
 
+    // Galeria
+    const galeria = document.getElementById('galeriaHotel');
+    if (galeria) galeria.innerHTML = galeriaHtml || '<p class="sem-dados">Sem fotos disponíveis.</p>';
 
-    // Mostrar secção de avaliações
+    // Serviços
+    const servicosContainer = document.getElementById('servicosHotel');
+    if (servicosContainer) servicosContainer.innerHTML = servicosHtml;
+
     const secaoAvaliacoes = document.getElementById('secaoAvaliacoes');
     if (secaoAvaliacoes) secaoAvaliacoes.style.display = 'block';
 
   } catch {
     container.innerHTML = `
       <div class="vazio">
-        <div class="icone"></div>
         <p>Não foi possível carregar os detalhes do hotel.</p>
       </div>`;
   }
 }
 
-// Carregar quartos 
+// Carregar quartos
 async function carregarQuartos() {
   const container = document.getElementById('listaQuartos');
   if (!container) return;
@@ -111,29 +134,156 @@ async function carregarQuartos() {
     }
 
     quartos.forEach(q => {
-  const fotos = [q.foto_url, q.foto_url_2, q.foto_url_3, q.foto_url_4].filter(f => f);
-  container.innerHTML += `
-    <div class="quarto-card">
-      <div class="quarto-fotos">
-        ${fotos.map(f => `<img src="${f}" alt="${q.nome}" onerror="this.style.display='none'">`).join('')}
-      </div>
-      <div class="quarto-info">
-        <h3>${q.nome}</h3>
-        <p>${q.descricao || ''}</p>
-        <div class="quarto-meta">
-          <span> <strong>${Number(q.preco).toLocaleString('pt-MZ')} MT</strong> por noite</span>
-          <span> ${q.numero_pessoas} pessoa(s)</span>
-        </div>
-      </div>
-    </div>`;
-});
+      const fotos = [q.foto_url, q.foto_url_2, q.foto_url_3, q.foto_url_4].filter(f => f);
+      container.innerHTML += `
+        <div class="quarto-card">
+          <div class="quarto-fotos">
+            ${fotos.map(f => `<img src="${f}" alt="${q.nome}" onerror="this.style.display='none'">`).join('')}
+          </div>
+          <div class="quarto-info">
+            <h3>${q.nome}</h3>
+            <p>${q.descricao || ''}</p>
+            <div class="quarto-meta">
+              <span><strong>${Number(q.preco).toLocaleString('pt-MZ')} MT</strong> por noite</span>
+              <span>${q.numero_pessoas} pessoa(s)</span>
+            </div>
+          </div>
+        </div>`;
+    });
 
   } catch {
     container.innerHTML = '<p class="sem-dados">Erro ao carregar quartos.</p>';
   }
 }
 
-//  Carregar avaliações 
+// Carregar restaurante
+async function carregarRestaurante() {
+  try {
+    const res          = await fetch(`${API}/restaurante/hotel/${hotelId}`);
+    const restaurante  = await res.json();
+    if (!restaurante || restaurante.erro) return;
+
+    const fotos = [restaurante.foto_url_1, restaurante.foto_url_2, restaurante.foto_url_3].filter(f => f);
+    const pratos = [restaurante.foto_prato_1, restaurante.foto_prato_2, restaurante.foto_prato_3].filter(f => f);
+
+    document.getElementById('infoRestaurante').innerHTML = `
+      <p>${restaurante.descricao || ''}</p>
+      <p><strong>Horário:</strong> ${restaurante.hora_abertura || ''} — ${restaurante.hora_fecho || ''}</p>
+      <div class="galeria-grid">
+        ${fotos.map(f => `<img src="${f}" alt="Restaurante" onerror="this.style.display='none'">`).join('')}
+      </div>
+      <h4>Pratos</h4>
+      <div class="galeria-grid">
+        ${pratos.map(f => `<img src="${f}" alt="Prato" onerror="this.style.display='none'">`).join('')}
+      </div>
+    `;
+    document.getElementById('secaoRestaurante').style.display = 'block';
+  } catch { /* restaurante não existe */ }
+}
+
+// Carregar bar
+async function carregarBar() {
+  try {
+    const res  = await fetch(`${API}/bar/hotel/${hotelId}`);
+    const bar  = await res.json();
+    if (!bar || bar.erro) return;
+
+    const fotos    = [bar.foto_url_1, bar.foto_url_2, bar.foto_url_3].filter(f => f);
+    const bebidas  = [bar.foto_bebida_1, bar.foto_bebida_2, bar.foto_bebida_3].filter(f => f);
+
+    document.getElementById('infoBar').innerHTML = `
+      <p>${bar.descricao || ''}</p>
+      <p><strong>Horário:</strong> ${bar.hora_abertura || ''} — ${bar.hora_fecho || ''}</p>
+      <div class="galeria-grid">
+        ${fotos.map(f => `<img src="${f}" alt="Bar" onerror="this.style.display='none'">`).join('')}
+      </div>
+      <h4>Bebidas</h4>
+      <div class="galeria-grid">
+        ${bebidas.map(f => `<img src="${f}" alt="Bebida" onerror="this.style.display='none'">`).join('')}
+      </div>
+    `;
+    document.getElementById('secaoBar').style.display = 'block';
+  } catch { /* bar não existe */ }
+}
+
+// Carregar piscina
+async function carregarPiscina() {
+  try {
+    const res     = await fetch(`${API}/piscina/hotel/${hotelId}`);
+    const piscina = await res.json();
+    if (!piscina || piscina.erro) return;
+
+    const fotos = [piscina.foto_url_1, piscina.foto_url_2, piscina.foto_url_3].filter(f => f);
+
+    document.getElementById('infoPiscina').innerHTML = `
+      <p>${piscina.descricao || ''}</p>
+      <div class="galeria-grid">
+        ${fotos.map(f => `<img src="${f}" alt="Piscina" onerror="this.style.display='none'">`).join('')}
+      </div>
+    `;
+    document.getElementById('secaoPiscina').style.display = 'block';
+  } catch { /* piscina não existe */ }
+}
+
+// Carregar ginásio
+async function carregarGinasio() {
+  try {
+    const res     = await fetch(`${API}/ginasio/hotel/${hotelId}`);
+    const ginasio = await res.json();
+    if (!ginasio || ginasio.erro) return;
+
+    const fotos = [ginasio.foto_url_1, ginasio.foto_url_2, ginasio.foto_url_3].filter(f => f);
+
+    document.getElementById('infoGinasio').innerHTML = `
+      <p>${ginasio.descricao || ''}</p>
+      <div class="galeria-grid">
+        ${fotos.map(f => `<img src="${f}" alt="Ginásio" onerror="this.style.display='none'">`).join('')}
+      </div>
+    `;
+    document.getElementById('secaoGinasio').style.display = 'block';
+  } catch { /* ginásio não existe */ }
+}
+
+// Carregar spa
+async function carregarSpa() {
+  try {
+    const res = await fetch(`${API}/spa/hotel/${hotelId}`);
+    const spa = await res.json();
+    if (!spa || spa.erro) return;
+
+    const fotos = [spa.foto_url_1, spa.foto_url_2, spa.foto_url_3].filter(f => f);
+
+    document.getElementById('infoSpa').innerHTML = `
+      <p>${spa.descricao || ''}</p>
+      <div class="galeria-grid">
+        ${fotos.map(f => `<img src="${f}" alt="Spa" onerror="this.style.display='none'">`).join('')}
+      </div>
+    `;
+    document.getElementById('secaoSpa').style.display = 'block';
+  } catch { /* spa não existe */ }
+}
+
+// Carregar sala de conferências
+async function carregarSala() {
+  try {
+    const res  = await fetch(`${API}/sala_conferencias/hotel/${hotelId}`);
+    const sala = await res.json();
+    if (!sala || sala.erro) return;
+
+    const fotos = [sala.foto_url_1, sala.foto_url_2, sala.foto_url_3].filter(f => f);
+
+    document.getElementById('infoSala').innerHTML = `
+      <p>${sala.descricao || ''}</p>
+      ${sala.lotacao ? `<p><strong>Lotação:</strong> ${sala.lotacao} pessoas</p>` : ''}
+      <div class="galeria-grid">
+        ${fotos.map(f => `<img src="${f}" alt="Sala de Conferências" onerror="this.style.display='none'">`).join('')}
+      </div>
+    `;
+    document.getElementById('secaoSala').style.display = 'block';
+  } catch { /* sala não existe */ }
+}
+
+// Carregar avaliações
 async function carregarAvaliacoes() {
   const container = document.getElementById('listaAvaliacoes');
   if (!container) return;
@@ -144,7 +294,6 @@ async function carregarAvaliacoes() {
     if (!data.length) {
       container.innerHTML = `
         <div class="vazio">
-          <div class="icone"></div>
           <p>Ainda não há avaliações. Sê o primeiro!</p>
         </div>`;
       return;
@@ -170,7 +319,7 @@ async function carregarAvaliacoes() {
   }
 }
 
-//  Selector de estrelas 
+// Selector de estrelas
 function iniciarEstrelasSelector() {
   const estrelas = document.querySelectorAll('#estrelasSelector span');
   estrelas.forEach(estrela => {
@@ -196,25 +345,15 @@ function iniciarEstrelasSelector() {
   });
 }
 
-//  Enviar avaliação 
+// Enviar avaliação
 async function enviarAvaliacao() {
   const nome       = document.getElementById('inputNome').value.trim();
   const nota       = parseInt(document.getElementById('inputNota').value);
   const comentario = document.getElementById('inputComentario').value.trim();
 
-  // Validar
-  if (!nome) {
-    mostrarToast('Por favor, escreve o teu nome.', true);
-    return;
-  }
-  if (!nota || nota < 1 || nota > 5) {
-    mostrarToast('Por favor, selecciona uma nota de 1 a 5.', true);
-    return;
-  }
-  if (!comentario) {
-    mostrarToast('Por favor, escreve um comentário.', true);
-    return;
-  }
+  if (!nome) { mostrarToast('Por favor, escreve o teu nome.', true); return; }
+  if (!nota || nota < 1 || nota > 5) { mostrarToast('Por favor, selecciona uma nota de 1 a 5.', true); return; }
+  if (!comentario) { mostrarToast('Por favor, escreve um comentário.', true); return; }
 
   const btn = document.getElementById('btnEnviar');
   btn.disabled    = true;
@@ -229,7 +368,6 @@ async function enviarAvaliacao() {
 
     if (res.ok) {
       mostrarToast('Avaliação enviada! Aguarda aprovação.');
-      // Limpar formulário
       document.getElementById('inputNome').value       = '';
       document.getElementById('inputComentario').value = '';
       document.getElementById('inputNota').value       = '0';
@@ -237,7 +375,6 @@ async function enviarAvaliacao() {
     } else {
       mostrarToast('Erro ao enviar avaliação.', true);
     }
-
   } catch {
     mostrarToast('Erro de ligação ao servidor.', true);
   } finally {
@@ -246,7 +383,7 @@ async function enviarAvaliacao() {
   }
 }
 
-//  Toast 
+// Toast
 function mostrarToast(mensagem, erro = false) {
   const toast = document.getElementById('toast');
   if (!toast) return;

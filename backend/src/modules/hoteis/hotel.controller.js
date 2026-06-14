@@ -1,46 +1,56 @@
 const service = require('./hotel.service');
 
-function listarTodos(req, res) {
-  const filtros = {
-    regiao_id: req.query.regiao_id,
-    estrelas:  req.query.estrelas,
-    nome:      req.query.nome
-  };
-  service.listarTodos(filtros, (erro, hoteis) => {
-    if (erro) return res.status(500).json({ erro: 'Erro no servidor' });
+async function listarTodos(req, res) {
+  try {
+    const filtros = {
+      regiao_id: req.query.regiao_id,
+      estrelas:  req.query.estrelas,
+      nome:      req.query.nome
+    };
+    const hoteis = await service.listarTodos(filtros);
     res.json(hoteis);
-  });
+  } catch (erro) {
+    res.status(500).json({ erro: 'Erro no servidor' });
+  }
 }
 
-function buscarPorId(req, res) {
-  service.buscarPorId(req.params.id, (erro, hotel) => {
-    if (erro) return res.status(500).json({ erro: 'Erro no servidor' });
+async function buscarPorId(req, res) {
+  try {
+    const hotel = await service.buscarPorId(req.params.id);
     if (!hotel) return res.status(404).json({ erro: 'Hotel não encontrado' });
     res.json(hotel);
-  });
+  } catch (erro) {
+    res.status(500).json({ erro: 'Erro no servidor' });
+  }
 }
 
-function criar(req, res) {
-  const { regiao_id, nome } = req.body;
-  if (!regiao_id || !nome) return res.status(400).json({ erro: 'Região e nome são obrigatórios' });
-  service.criar(req.body, (erro, hotel) => {
-    if (erro) return res.status(500).json({ erro: 'Erro no servidor' });
+async function criar(req, res) {
+  try {
+    const { regiao_id, nome } = req.body;
+    if (!regiao_id || !nome) return res.status(400).json({ erro: 'Região e nome são obrigatórios' });
+    const hotel = await service.criar(req.body);
     res.status(201).json(hotel);
-  });
+  } catch (erro) {
+    res.status(500).json({ erro: 'Erro no servidor' });
+  }
 }
 
-function atualizar(req, res) {
-  service.atualizar(req.params.id, req.body, (erro) => {
-    if (erro) return res.status(500).json({ erro: 'Erro no servidor' });
+async function atualizar(req, res) {
+  try {
+    await service.atualizar(req.params.id, req.body);
     res.json({ mensagem: 'Hotel actualizado' });
-  });
+  } catch (erro) {
+    res.status(500).json({ erro: 'Erro no servidor' });
+  }
 }
 
-function eliminar(req, res) {
-  service.eliminar(req.params.id, (erro) => {
-    if (erro) return res.status(500).json({ erro: 'Erro no servidor' });
+async function eliminar(req, res) {
+  try {
+    await service.eliminar(req.params.id);
     res.json({ mensagem: 'Hotel removido' });
-  });
+  } catch (erro) {
+    res.status(500).json({ erro: 'Erro no servidor' });
+  }
 }
 
 module.exports = { listarTodos, buscarPorId, criar, atualizar, eliminar };

@@ -71,10 +71,16 @@ function mudarTab(nome, btn) {
   document.getElementById(`tab-${nome}`).classList.add('active');
   btn.classList.add('active');
 
-  if (nome === 'hoteis')     carregarHoteis();
-  if (nome === 'quartos')    carregarTodosQuartos();
-  if (nome === 'avaliacoes') carregarAvaliacoes();
-  if (nome === 'regioes')    carregarRegioes();
+  if (nome === 'hoteis')      carregarHoteis();
+  if (nome === 'quartos')     carregarTodosQuartos();
+  if (nome === 'avaliacoes')  carregarAvaliacoes();
+  if (nome === 'regioes')     carregarRegioes();
+  if (nome === 'restaurante') carregarSelectHoteis('restauranteHotel');
+  if (nome === 'bar')         carregarSelectHoteis('barHotel');
+  if (nome === 'piscina')     carregarSelectHoteis('piscinaHotel');
+  if (nome === 'ginasio')     carregarSelectHoteis('ginasioHotel');
+  if (nome === 'spa')         carregarSelectHoteis('spaHotel');
+  if (nome === 'sala')        carregarSelectHoteis('salaHotel');
 }
 
 // ── HOTÉIS ────────────────────────────────────────────
@@ -326,6 +332,251 @@ function limparFormQuarto() {
     document.getElementById(id).value = '';
   });
   document.getElementById('formTituloQ').textContent = 'Adicionar Quarto';
+}
+
+// ── RESTAURANTE ───────────────────────────────────────
+async function carregarSelectHoteis(selectId) {
+  const select = document.getElementById(selectId);
+  if (!select) return;
+  const res    = await fetch(`${API}/hoteis`);
+  const hoteis = await res.json();
+  select.innerHTML = '<option value="">-- Selecciona --</option>';
+  hoteis.forEach(h => {
+    select.innerHTML += `<option value="${h.id}">${h.nome}</option>`;
+  });
+}
+
+async function salvarRestaurante() {
+  const id    = document.getElementById('restauranteId').value;
+  const hotel = document.getElementById('restauranteHotel').value;
+  const nome  = document.getElementById('restauranteNome').value.trim();
+
+  if (!hotel) return mostrarMsg('msgRestaurante', 'Selecciona um hotel.', true);
+  if (!nome)  return mostrarMsg('msgRestaurante', 'O nome é obrigatório.', true);
+
+  const corpo = {
+    hotel_id:      hotel,
+    nome,
+    descricao:     document.getElementById('restauranteDescricao').value || null,
+    hora_abertura: document.getElementById('restauranteAbertura').value  || null,
+    hora_fecho:    document.getElementById('restauranteFecho').value     || null,
+    foto_url_1:    document.getElementById('restauranteFoto1').value     || null,
+    foto_url_2:    document.getElementById('restauranteFoto2').value     || null,
+    foto_url_3:    document.getElementById('restauranteFoto3').value     || null,
+    foto_prato_1:  document.getElementById('restaurantePrato1').value    || null,
+    foto_prato_2:  document.getElementById('restaurantePrato2').value    || null,
+    foto_prato_3:  document.getElementById('restaurantePrato3').value    || null,
+  };
+
+  try {
+    const url    = id ? `${API}/restaurante/${id}` : `${API}/restaurante`;
+    const method = id ? 'PUT' : 'POST';
+    const res    = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(corpo)
+    });
+    res.ok ? (mostrarMsg('msgRestaurante', 'Guardado!'), limparFormRestaurante())
+           : mostrarMsg('msgRestaurante', 'Erro ao guardar.', true);
+  } catch {
+    mostrarMsg('msgRestaurante', 'Erro de ligação.', true);
+  }
+}
+
+function limparFormRestaurante() {
+  ['restauranteId','restauranteHotel','restauranteNome','restauranteDescricao',
+   'restauranteAbertura','restauranteFecho','restauranteFoto1','restauranteFoto2',
+   'restauranteFoto3','restaurantePrato1','restaurantePrato2','restaurantePrato3'
+  ].forEach(id => document.getElementById(id).value = '');
+}
+
+// ── BAR ───────────────────────────────────────────────
+async function salvarBar() {
+  const id    = document.getElementById('barId').value;
+  const hotel = document.getElementById('barHotel').value;
+  const nome  = document.getElementById('barNome').value.trim();
+
+  if (!hotel) return mostrarMsg('msgBar', 'Selecciona um hotel.', true);
+  if (!nome)  return mostrarMsg('msgBar', 'O nome é obrigatório.', true);
+
+  const corpo = {
+    hotel_id:      hotel,
+    nome,
+    descricao:     document.getElementById('barDescricao').value || null,
+    hora_abertura: document.getElementById('barAbertura').value  || null,
+    hora_fecho:    document.getElementById('barFecho').value     || null,
+    foto_url_1:    document.getElementById('barFoto1').value     || null,
+    foto_url_2:    document.getElementById('barFoto2').value     || null,
+    foto_url_3:    document.getElementById('barFoto3').value     || null,
+    foto_bebida_1: document.getElementById('barBebida1').value   || null,
+    foto_bebida_2: document.getElementById('barBebida2').value   || null,
+    foto_bebida_3: document.getElementById('barBebida3').value   || null,
+  };
+
+  try {
+    const url    = id ? `${API}/bar/${id}` : `${API}/bar`;
+    const method = id ? 'PUT' : 'POST';
+    const res    = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(corpo)
+    });
+    res.ok ? (mostrarMsg('msgBar', 'Guardado!'), limparFormBar())
+           : mostrarMsg('msgBar', 'Erro ao guardar.', true);
+  } catch {
+    mostrarMsg('msgBar', 'Erro de ligação.', true);
+  }
+}
+
+function limparFormBar() {
+  ['barId','barHotel','barNome','barDescricao','barAbertura','barFecho',
+   'barFoto1','barFoto2','barFoto3','barBebida1','barBebida2','barBebida3'
+  ].forEach(id => document.getElementById(id).value = '');
+}
+
+// ── PISCINA ───────────────────────────────────────────
+async function salvarPiscina() {
+  const id    = document.getElementById('piscinaId').value;
+  const hotel = document.getElementById('piscinaHotel').value;
+
+  if (!hotel) return mostrarMsg('msgPiscina', 'Selecciona um hotel.', true);
+
+  const corpo = {
+    hotel_id:   hotel,
+    descricao:  document.getElementById('piscinaDescricao').value || null,
+    foto_url_1: document.getElementById('piscinaFoto1').value     || null,
+    foto_url_2: document.getElementById('piscinaFoto2').value     || null,
+    foto_url_3: document.getElementById('piscinaFoto3').value     || null,
+  };
+
+  try {
+    const url    = id ? `${API}/piscina/${id}` : `${API}/piscina`;
+    const method = id ? 'PUT' : 'POST';
+    const res    = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(corpo)
+    });
+    res.ok ? (mostrarMsg('msgPiscina', 'Guardado!'), limparFormPiscina())
+           : mostrarMsg('msgPiscina', 'Erro ao guardar.', true);
+  } catch {
+    mostrarMsg('msgPiscina', 'Erro de ligação.', true);
+  }
+}
+
+function limparFormPiscina() {
+  ['piscinaId','piscinaHotel','piscinaDescricao','piscinaFoto1','piscinaFoto2','piscinaFoto3'
+  ].forEach(id => document.getElementById(id).value = '');
+}
+
+// ── GINÁSIO ───────────────────────────────────────────
+async function salvarGinasio() {
+  const id    = document.getElementById('ginasioId').value;
+  const hotel = document.getElementById('ginasioHotel').value;
+
+  if (!hotel) return mostrarMsg('msgGinasio', 'Selecciona um hotel.', true);
+
+  const corpo = {
+    hotel_id:   hotel,
+    descricao:  document.getElementById('ginasioDescricao').value || null,
+    foto_url_1: document.getElementById('ginasioFoto1').value     || null,
+    foto_url_2: document.getElementById('ginasioFoto2').value     || null,
+    foto_url_3: document.getElementById('ginasioFoto3').value     || null,
+  };
+
+  try {
+    const url    = id ? `${API}/ginasio/${id}` : `${API}/ginasio`;
+    const method = id ? 'PUT' : 'POST';
+    const res    = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(corpo)
+    });
+    res.ok ? (mostrarMsg('msgGinasio', 'Guardado!'), limparFormGinasio())
+           : mostrarMsg('msgGinasio', 'Erro ao guardar.', true);
+  } catch {
+    mostrarMsg('msgGinasio', 'Erro de ligação.', true);
+  }
+}
+
+function limparFormGinasio() {
+  ['ginasioId','ginasioHotel','ginasioDescricao','ginasioFoto1','ginasioFoto2','ginasioFoto3'
+  ].forEach(id => document.getElementById(id).value = '');
+}
+
+// ── SPA ───────────────────────────────────────────────
+async function salvarSpa() {
+  const id    = document.getElementById('spaId').value;
+  const hotel = document.getElementById('spaHotel').value;
+
+  if (!hotel) return mostrarMsg('msgSpa', 'Selecciona um hotel.', true);
+
+  const corpo = {
+    hotel_id:   hotel,
+    descricao:  document.getElementById('spaDescricao').value || null,
+    foto_url_1: document.getElementById('spaFoto1').value     || null,
+    foto_url_2: document.getElementById('spaFoto2').value     || null,
+    foto_url_3: document.getElementById('spaFoto3').value     || null,
+  };
+
+  try {
+    const url    = id ? `${API}/spa/${id}` : `${API}/spa`;
+    const method = id ? 'PUT' : 'POST';
+    const res    = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(corpo)
+    });
+    res.ok ? (mostrarMsg('msgSpa', 'Guardado!'), limparFormSpa())
+           : mostrarMsg('msgSpa', 'Erro ao guardar.', true);
+  } catch {
+    mostrarMsg('msgSpa', 'Erro de ligação.', true);
+  }
+}
+
+function limparFormSpa() {
+  ['spaId','spaHotel','spaDescricao','spaFoto1','spaFoto2','spaFoto3'
+  ].forEach(id => document.getElementById(id).value = '');
+}
+
+// ── SALA DE CONFERÊNCIAS ──────────────────────────────
+async function salvarSala() {
+  const id    = document.getElementById('salaId').value;
+  const hotel = document.getElementById('salaHotel').value;
+  const nome  = document.getElementById('salaNome').value.trim();
+
+  if (!hotel) return mostrarMsg('msgSala', 'Selecciona um hotel.', true);
+  if (!nome)  return mostrarMsg('msgSala', 'O nome é obrigatório.', true);
+
+  const corpo = {
+    hotel_id:   hotel,
+    nome,
+    descricao:  document.getElementById('salaDescricao').value || null,
+    lotacao:    document.getElementById('salaLotacao').value   || null,
+    foto_url_1: document.getElementById('salaFoto1').value     || null,
+    foto_url_2: document.getElementById('salaFoto2').value     || null,
+    foto_url_3: document.getElementById('salaFoto3').value     || null,
+  };
+
+  try {
+    const url    = id ? `${API}/sala_conferencias/${id}` : `${API}/sala_conferencias`;
+    const method = id ? 'PUT' : 'POST';
+    const res    = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(corpo)
+    });
+    res.ok ? (mostrarMsg('msgSala', 'Guardado!'), limparFormSala())
+           : mostrarMsg('msgSala', 'Erro ao guardar.', true);
+  } catch {
+    mostrarMsg('msgSala', 'Erro de ligação.', true);
+  }
+}
+
+function limparFormSala() {
+  ['salaId','salaHotel','salaNome','salaDescricao','salaLotacao',
+   'salaFoto1','salaFoto2','salaFoto3'
+  ].forEach(id => document.getElementById(id).value = '');
 }
 
 // ── AVALIAÇÕES ────────────────────────────────────────

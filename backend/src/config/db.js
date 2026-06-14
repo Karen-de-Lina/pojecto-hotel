@@ -1,7 +1,7 @@
 const mysql = require('mysql2');
 require('dotenv').config();
 
-const conexao = mysql.createConnection({
+const conexao = mysql.createPool({
   host:     process.env.DB_HOST,
   user:     process.env.DB_USER,
   password: process.env.DB_SENHA,
@@ -9,7 +9,7 @@ const conexao = mysql.createConnection({
   port:     process.env.DB_PORT || 3307
 });
 
-conexao.connect((erro) => {
+conexao.getConnection((erro, connection) => {
   if (erro) {
     console.log('Erro ao ligar à base de dados:', erro);
     return;
